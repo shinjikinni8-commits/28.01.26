@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Магазин — ДЗ по React</title>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/babel">
+
+        function NavItem() {
+            return (
+                <div className="nav-item">
+                    <a href="#">пункт меню</a>
+                </div>
+            );
+        }
+
+        function Header() {
+            return (
+                <header id="header">
+                    <div className="logo">LOGO</div>
+                    <nav className="navbar">
+                        <NavItem />
+                        <NavItem />
+                        <NavItem />
+                        <NavItem />
+                    </nav>
+                </header>
+            );
+        }
+
+        function Sidebar() {
+            return (
+                <aside id="sidebar">
+                    <ul>
+                        <li>Главная</li>
+                        <li>Каталог</li>
+                        <li>О нас</li>
+                        <li>Доставка</li>
+                        <li>Контакты</li>
+                    </ul>
+                </aside>
+            );
+        }
+
+        function ProductCard({ imageUrl, title, desc, price }) {
+            return (
+                <div className="card">
+                    <img
+                        src={imageUrl}
+                        alt={title}
+                        className="card-img"
+                    />
+                    <h3>{title}</h3>
+                    <p>{desc}</p>
+                    <div className="price">{price}</div>
+                    <button>В корзину</button>
+                </div>
+            );
+        }
+
+        function MainContent() {
+            return (
+                <main id="main-content">
+                    <h2>Популярные товары</h2>
+                    <div className="cards-container">
+                        <ProductCard
+                            imageUrl="https://i.pinimg.com/1200x/5c/09/f6/5c09f6545f2c8f4cbaf87b664a915ddd.jpg"
+                            title="Фигурка Л - Тетрадь Смерти"
+                            desc="Л из Тетради Смерти"
+                            price="2 490 ₴"
+                        />
+                        <ProductCard
+                            imageUrl="https://i.pinimg.com/1200x/e7/33/80/e73380f561e7d8dc185c94c209b7fe83.jpg"
+                            title="Финурка Мику-рокерша"
+                            desc="Вокалоид Мику-рокерша"
+                            price="3 999 ₴"
+                        />
+                        <ProductCard
+                            imageUrl="https://i.pinimg.com/736x/c0/8c/d0/c08cd04c079674ac29c608219eaca69b.jpg"
+                            title="Фигурка Моники из ДДЛК"
+                            desc="Миниатюрная фигурка Моники из ДДЛК со сменными деталями"
+                            price="1 890 ₴"
+                        />
+                        <ProductCard
+                            imageUrl="https://i.pinimg.com/736x/53/0d/fe/530dfe961b9ee805c775608ff099b80a.jpg"
+                            title="Фигурки Пэнти и Стокинг из ПАСВГ"
+                            desc="Парные фургки Пэнти и Стокинг"
+                            price="1 200 ₴"
+                        />
+                        <ProductCard
+                            imageUrl="https://i.pinimg.com/736x/79/91/ac/7991ac9e351f7c97e20592599d2c99d3.jpg"
+                            title="Фигурка Байонетты"
+                            desc="Байонетта"
+                            price="4 500 ₴"
+                        />
+                    </div>
+                </main>
+            );
+        }
+
+        function Footer() {
+            return (
+                <footer id="footer">
+                    <p>тел: +380 (XX) XXX-XX-XX</p>
+                </footer>
+            );
+        }
+
+        function App() {
+            return (
+                <>
+                    <Header />
+                    <div className="container">
+                        <Sidebar />
+                        <MainContent />
+                    </div>
+                    <Footer />
+                </>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+    </script>
+</head>
+
+<body>
+    <div id="root"></div>
+</body>
+
+</html>
